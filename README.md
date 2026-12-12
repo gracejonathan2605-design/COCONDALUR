@@ -57,4 +57,11 @@ Aucun prix, produit, prestation ou politique n’est réel : tout est à saisir 
 
 ## Déploiement (Vercel)
 
+1. Vercel → **Add New → Project** → importer `gracejonathan2605-design/COCONDALUR`. Framework : Next.js (racine du dépôt, aucun réglage de build à changer). Branche de production : `main` après fusion, ou la branche `gracejonathan2605-design-cocon-dalur-platform` pour tester (déploiement « Preview »).
+2. **Settings → Environment Variables** : `NEXT_PUBLIC_SITE_URL` (URL du site), `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY`.
+3. **Deploy** (ou *Redeploy* après avoir saisi les variables).
+4. Supabase → Authentication → URL Configuration : ajouter l’URL Vercel dans *Site URL* et *Redirect URLs*.
+
+Le fichier `.npmrc` (`legacy-peer-deps=true`) évite l’erreur ERESOLVE à l’installation ; le build fonctionne même sans variables (mode démonstration).
+
 Importer le dépôt GitHub dans Vercel, définir les variables de `.env.example` par environnement (dev / preview / production), connecter le domaine personnalisé. Les déploiements suivent les push GitHub.
