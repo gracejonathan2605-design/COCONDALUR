@@ -13,7 +13,7 @@ export default function Page() {
   return (
     <PageShell title="Mon compte">
       {!configured && <NotIntegrated>Supabase n’est pas configuré (variables <code>NEXT_PUBLIC_SUPABASE_URL</code> et <code>NEXT_PUBLIC_SUPABASE_ANON_KEY</code> manquantes sur le serveur) : la connexion est désactivée.</NotIntegrated>}
-      <AuthForm config={configured ? { url: url!, anonKey: anonKey! } : null} />
+      <AuthForm configured={configured} />
     </PageShell>
   );
 }
