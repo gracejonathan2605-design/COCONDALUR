@@ -9,7 +9,8 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE.baseUrl),
   title: { default: "COCON d’ALUR — Parapharmacie et centre de bien-être à Yaoundé", template: "%s | COCON d’ALUR" },
   description: `${SITE.signature} Parapharmacie, soins et massages, consultations à Yaoundé (Ahala – Barrière).`,
-  openGraph: { type: "website", locale: "fr_CM", siteName: SITE.name, title: SITE.name, description: SITE.signature },
+  openGraph: { type: "website", locale: "fr_CM", siteName: SITE.name, title: SITE.name, description: SITE.signature, images: ["/cocon-hero.webp"] },
+  twitter: { card: "summary_large_image", title: SITE.name, description: SITE.signature, images: ["/cocon-hero.webp"] },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

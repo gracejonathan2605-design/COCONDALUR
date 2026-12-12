@@ -87,15 +87,15 @@ Matrice (résumé) : super_admin = tout ; direction = lecture globale + fidélit
 
 | # | Phase | Statut |
 |---|---|---|
-| 1 | Architecture, init, design system | 🟡 |
-| 2 | Supabase, auth, rôles | ⬜ |
-| 3 | Site public | ⬜ |
-| 4 | Catalogue & e-commerce | ⬜ |
+| 1 | Architecture, init, design system | ✅ |
+| 2 | Supabase, auth, rôles | 🟡 (migrations à appliquer et valider en préproduction) |
+| 3 | Site public | ✅ (contenu réel à saisir avant publication) |
+| 4 | Catalogue & e-commerce | 🟡 (gestion catalogue/stock prête après migration 0005) |
 | 5 | Paiement 🔌 | ⬜ (identifiants prestataire requis) |
-| 6 | Réservation & calendrier | ⬜ |
-| 7 | Espace client | ⬜ |
-| 8 | Back-office | ⬜ |
-| 9 | Sécurité/SEO/tests | ⬜ |
-| 10 | Déploiement & docs | ⬜ |
+| 6 | Réservation & calendrier | 🟡 (réservation et horaires récurrents ; validation Supabase requise) |
+| 7 | Espace client | 🟡 (commandes, rendez-vous et consentements ; validation Supabase requise) |
+| 8 | Back-office | 🟡 (commandes, catalogue, stock, prestations, horaires et statuts RDV) |
+| 9 | Sécurité/SEO/tests | 🟡 (tests automatisés CI ; parcours Supabase à valider en préproduction) |
+| 10 | Déploiement & docs | 🟡 (variables, migrations et données commerciales à configurer) |
 
 Prix, produits, prestations, horaires et professionnels du `seed.sql` sont **des données de démo** (préfixe « [DÉMO] ») et ne représentent aucune politique commerciale réelle.

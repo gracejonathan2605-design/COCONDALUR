@@ -16,7 +16,7 @@ export function CheckoutForm({ paymentsEnabled }: { paymentsEnabled: boolean }) 
 
   if (res?.ok) {
     return (
-      <div role="status" className="space-y-2 rounded-2xl border border-gold-300 bg-white p-5">
+      <div role="status" aria-live="polite" className="space-y-2 rounded-2xl border border-gold-300 bg-white p-5">
         <p className="font-semibold text-forest-800">Commande {res.reference} enregistrée — {formatFcfa(res.totalFcfa)}</p>
         {res.paymentStarted ? <p className="text-sm">Le paiement est en attente de confirmation par le prestataire. La commande sera marquée « payée » uniquement après vérification.</p>
           : <p className="text-sm">Le paiement en ligne n’est pas encore disponible : la commande reste « en attente de paiement » et n’est pas considérée comme payée. L’équipe vous contactera.</p>}
@@ -36,21 +36,22 @@ export function CheckoutForm({ paymentsEnabled }: { paymentsEnabled: boolean }) 
       });
     }}>
       <p className="text-sm">Sous-total indicatif : <strong>{formatFcfa(subtotal)}</strong> (total définitif calculé par le serveur)</p>
-      <select className={field} value={f.delivery} onChange={set("delivery")} aria-label="Mode de livraison">
+      <label className="block text-sm">Mode de réception<select className={field} value={f.delivery} onChange={set("delivery")}>
         <option value="delivery">Livraison</option><option value="pickup">Retrait en boutique</option>
-      </select>
+      </select></label>
       {f.delivery === "delivery" && (<>
-        <input className={field} placeholder="Nom du destinataire" required value={f.recipient} onChange={set("recipient")} />
-        <input className={field} placeholder="Ville" required value={f.city} onChange={set("city")} />
-        <textarea className={`${field} py-2`} placeholder="Quartier, précisions" value={f.details} onChange={set("details")} />
+        <label className="block text-sm">Nom du destinataire<input className={field} autoComplete="name" maxLength={100} required value={f.recipient} onChange={set("recipient")} /></label>
+        <label className="block text-sm">Ville<input className={field} autoComplete="address-level2" maxLength={80} required value={f.city} onChange={set("city")} /></label>
+        <label className="block text-sm">Quartier et précisions<textarea className={`${field} min-h-20 py-2`} autoComplete="street-address" maxLength={300} value={f.details} onChange={set("details")} /></label>
       </>)}
-      <input className={field} placeholder="Téléphone" inputMode="tel" required value={f.phone} onChange={set("phone")} />
-      <input className={field} type="email" placeholder="E-mail (facultatif)" value={f.email} onChange={set("email")} />
-      <input className={field} placeholder="Code promo" value={f.coupon} onChange={set("coupon")} />
-      <select className={field} value={f.method} onChange={set("method")} aria-label="Moyen de paiement" disabled={!paymentsEnabled}>
+      <label className="block text-sm">Téléphone<input className={field} type="tel" autoComplete="tel" inputMode="tel" minLength={8} maxLength={20} required value={f.phone} onChange={set("phone")} /></label>
+      <label className="block text-sm">E-mail (facultatif)<input className={field} type="email" autoComplete="email" maxLength={254} value={f.email} onChange={set("email")} /></label>
+      <label className="block text-sm">Code promo<input className={field} autoComplete="off" maxLength={40} value={f.coupon} onChange={set("coupon")} /></label>
+      <label className="block text-sm">Moyen de paiement<select className={field} value={f.method} onChange={set("method")} disabled={!paymentsEnabled}>
         <option value="mtn_momo">MTN Mobile Money</option><option value="orange_money">Orange Money</option><option value="card">Carte</option>
-      </select>
-      <button disabled={pending} className="min-h-11 w-full rounded-full bg-gold-500 text-sm font-semibold text-white hover:bg-gold-700 disabled:opacity-50">{pending ? "Envoi…" : "Valider la commande"}</button>
+      </select></label>
+      {!paymentsEnabled && <p className="rounded-xl bg-blush-50 p-3 text-sm">Le paiement en ligne n’est pas configuré. La commande restera en attente de paiement.</p>}
+      <button disabled={pending} aria-busy={pending} className="min-h-11 w-full rounded-full bg-gold-500 text-sm font-semibold text-white hover:bg-gold-700 disabled:opacity-50">{pending ? "Envoi…" : "Valider la commande"}</button>
       {res && !res.ok && <p role="alert" className="text-sm text-red-800">{res.error}</p>}
     </form>
   );

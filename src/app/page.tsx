@@ -1,11 +1,18 @@
-import { ArrowRight, Sparkles } from "lucide-react";
+import Image from "next/image";
 import Link from "next/link";
+import { ArrowDownRight, ArrowRight, ArrowUpRight, Heart, Leaf, MapPin, Sparkles } from "lucide-react";
 import { ButtonLink, DemoBanner, Section } from "@/components/ui";
 import { ProductCard } from "@/components/product-card";
 import { Lotus } from "@/components/lotus";
 import { getCategories, getProducts, getServices } from "@/lib/catalog";
 import { formatDuration, formatFcfa } from "@/lib/format";
 import { SITE } from "@/lib/site";
+
+const promises = [
+  { icon: Leaf, title: "Beauté & bien-être", detail: "Deux univers, un même cocon" },
+  { icon: Heart, title: "À votre rythme", detail: "Un moment pour vous" },
+  { icon: MapPin, title: "À Yaoundé", detail: "Ahala · Barrière" },
+];
 
 export default async function HomePage() {
   const [cats, prods, servs] = await Promise.all([getCategories(), getProducts(), getServices()]);
@@ -14,53 +21,137 @@ export default async function HomePage() {
 
   return (
     <>
-      <section className="relative overflow-hidden bg-gradient-to-br from-forest-900 via-forest-800 to-forest-700 text-ivory">
-        <Lotus className="pointer-events-none absolute -right-10 -top-10 h-80 w-80 text-gold-300/15" />
-        <div className="mx-auto max-w-6xl px-4 py-20 md:py-28">
-          <p className="animate-fade-up text-sm uppercase tracking-[0.25em] text-gold-300">Parapharmacie · Centre de bien-être</p>
-          <h1 className="animate-fade-up mt-4 max-w-2xl text-5xl font-semibold leading-tight md:text-6xl">{SITE.signature}</h1>
-          <p className="animate-fade-up mt-5 max-w-xl text-lg text-ivory/80">Dermocosmétique, soins et rituels de bien-être à Yaoundé, dans un cadre chaleureux et raffiné.</p>
-          <div className="animate-fade-up mt-8 flex flex-wrap gap-3">
-            <ButtonLink href="/parapharmacie" variant="gold">Acheter un produit</ButtonLink>
-            <Link href="/reserver" className="inline-flex min-h-11 items-center justify-center rounded-full border border-gold-300 px-6 text-sm font-semibold text-gold-300 hover:bg-white/10">Réserver un soin</Link>
+      <section className="home-hero">
+        <Image
+          src="/cocon-hero.webp"
+          alt="Une cliente profite d’un soin du visage dans un espace apaisant et végétal."
+          fill
+          priority
+          sizes="100vw"
+          className="home-hero__image"
+        />
+        <div className="home-hero__shade" aria-hidden="true" />
+        <div className="home-hero__glow" aria-hidden="true" />
+        <div className="home-hero__content">
+          <p className="home-hero__eyebrow"><span /> Bienvenue chez COCON d’ALUR</p>
+          <h1 className="home-hero__title">Une parenthèse<br />rien qu’<em>à vous.</em></h1>
+          <p className="home-hero__intro">La parapharmacie et le bien-être se rencontrent à Yaoundé. Entrez, respirez, prenez soin de vous.</p>
+          <div className="home-hero__actions">
+            <Link href="/parapharmacie" className="home-cta home-cta--gold">Explorer la parapharmacie <ArrowUpRight aria-hidden="true" /></Link>
+            <Link href="/reserver" className="home-cta home-cta--light">Réserver un soin <ArrowRight aria-hidden="true" /></Link>
           </div>
+          <div className="home-hero__signature"><MapPin aria-hidden="true" /> Ahala – Barrière, Yaoundé <span /> {SITE.signature}</div>
+        </div>
+        <div className="home-hero__seal" aria-hidden="true">
+          <span className="home-hero__seal-ring">SOUFFLE · BEAUTÉ · ÉQUILIBRE ·</span>
+          <Lotus className="h-9 w-9" />
+          <span className="home-hero__seal-caption">Votre maison<br />du bien-être</span>
+        </div>
+        <a href="#univers" className="home-hero__scroll" aria-label="Découvrir les univers COCON d’ALUR"><span>Découvrir</span><ArrowDownRight aria-hidden="true" /></a>
+      </section>
+
+      <div className="home-demo-wrap"><DemoBanner show={isDemo} /></div>
+
+      <section className="home-promise" aria-label="L’expérience COCON d’ALUR">
+        <div className="home-promise__inner">
+          {promises.map(({ icon: Icon, title, detail }) => (
+            <div className="home-promise__item" key={title}>
+              <span className="home-promise__icon"><Icon aria-hidden="true" /></span>
+              <span><strong>{title}</strong><small>{detail}</small></span>
+            </div>
+          ))}
         </div>
       </section>
 
-      <div className="mx-auto max-w-6xl px-4 pt-6"><DemoBanner show={isDemo} /></div>
-
-      <Section title="La parapharmacie" subtitle="Nos univers de soins">
-        <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
-          {cats.data.map((c) => (
-            <Link key={c.id} href={`/parapharmacie?categorie=${c.slug}`} className="rounded-2xl border border-gold-300/60 bg-white p-5 text-forest-800 transition hover:border-gold-500 hover:bg-blush-50">
-              <Sparkles className="mb-2 h-5 w-5 text-gold-500" />
-              <span className="font-display text-xl font-semibold">{c.name}</span>
-            </Link>
-          ))}
+      <section id="univers" className="home-universes">
+        <div className="home-section-heading">
+          <p className="section-kicker">Votre moment commence ici</p>
+          <h2>Deux chemins vers <em>le mieux-être.</em></h2>
+          <p>Un conseil beauté, un soin, ou simplement le plaisir de ralentir : choisissez votre porte d’entrée.</p>
         </div>
-      </Section>
 
-      {featured.length > 0 && (
-        <Section title="Produits populaires et nouveautés">
-          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">{featured.map((p) => <ProductCard key={p.id} product={p} />)}</div>
+        <div className="home-universes__grid">
+          <Link href="/parapharmacie" className="universe-card universe-card--shop">
+            <Image src="/cocon-dermocosmetique.webp" alt="Flacons de soins, fleur d’hibiscus et feuillage tropical." fill sizes="(max-width: 768px) 100vw, 50vw" className="universe-card__image" />
+            <span className="universe-card__wash" aria-hidden="true" />
+            <span className="universe-card__content">
+              <span className="universe-card__kicker">Les gestes qui font du bien</span>
+              <strong>La parapharmacie</strong>
+              <span className="universe-card__link">Trouver votre essentiel <ArrowUpRight aria-hidden="true" /></span>
+            </span>
+            <span className="universe-card__number">01</span>
+          </Link>
+          <Link href="/centre" className="universe-card universe-card--spa">
+            <Image src="/cocon-spa.webp" alt="Une cabine de soin lumineuse, préparée avec des serviettes et des plantes tropicales." fill sizes="(max-width: 768px) 100vw, 50vw" className="universe-card__image" />
+            <span className="universe-card__wash" aria-hidden="true" />
+            <span className="universe-card__content">
+              <span className="universe-card__kicker">Un instant pour souffler</span>
+              <strong>Le centre de bien-être</strong>
+              <span className="universe-card__link">Découvrir les soins <ArrowUpRight aria-hidden="true" /></span>
+            </span>
+            <span className="universe-card__number">02</span>
+          </Link>
+        </div>
+      </section>
+
+      {cats.data.length > 0 && (
+        <Section title="Explorez nos univers" subtitle="Des essentiels choisis pour accompagner vos rituels du quotidien." className="home-categories">
+          <div className="category-chips">
+            {cats.data.map((category) => (
+              <Link key={category.id} href={`/parapharmacie?categorie=${category.slug}`} className="category-chip">
+                <Sparkles aria-hidden="true" /><span>{category.name}</span><ArrowUpRight aria-hidden="true" />
+              </Link>
+            ))}
+          </div>
         </Section>
       )}
 
-      <Section title="Le centre de bien-être" subtitle="Soins, massages et accompagnement">
-        <div className="grid gap-4 md:grid-cols-3">
-          {servs.data.slice(0, 3).map((s) => (
-            <Link key={s.id} href="/reserver" className="rounded-2xl border border-gold-300/60 bg-blush-50 p-6 transition hover:shadow-md">
-              <h3 className="text-2xl font-semibold text-forest-800">{s.name}</h3>
-              <p className="mt-1 text-sm text-forest-700/80">{formatDuration(s.durationMinutes)} · {formatFcfa(s.priceFcfa)}</p>
-              <span className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-gold-700">Réserver <ArrowRight className="h-4 w-4" /></span>
+      {featured.length > 0 && (
+        <Section title="Les petites attentions" subtitle="Une sélection de nouveautés et de favoris à découvrir." className="home-products">
+          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">{featured.map((product) => <ProductCard key={product.id} product={product} />)}</div>
+          <div className="section-more"><ButtonLink href="/parapharmacie" variant="outline">Voir toute la parapharmacie</ButtonLink></div>
+        </Section>
+      )}
+
+      <section className="home-ritual">
+        <div className="home-ritual__ornament" aria-hidden="true"><Lotus /></div>
+        <div className="home-ritual__copy">
+          <p className="section-kicker">Le soin de soi, sans se presser</p>
+          <h2>Et si vous vous<br /><em>choisissiez</em> aujourd’hui&nbsp;?</h2>
+          <p>Un massage, un soin du visage ou une consultation : découvrez les prestations et trouvez le moment qui vous ressemble.</p>
+          <Link href="/reserver" className="home-ritual__link">Choisir mon soin <ArrowRight aria-hidden="true" /></Link>
+        </div>
+        <div className="home-ritual__services">
+          {servs.data.slice(0, 3).map((service, index) => (
+            <Link key={service.id} href={`/reserver?prestation=${service.id}`} className="ritual-service">
+              <span className="ritual-service__index">0{index + 1}</span>
+              <span className="ritual-service__main"><strong>{service.name}</strong><small>{formatDuration(service.durationMinutes)} · {formatFcfa(service.priceFcfa)}</small></span>
+              <ArrowUpRight aria-hidden="true" />
             </Link>
           ))}
+          {servs.data.length === 0 && (
+            <div className="home-ritual__empty">
+              <span className="home-ritual__empty-icon"><Sparkles aria-hidden="true" /></span>
+              <div>
+                <strong>Votre moment vous attend.</strong>
+                <p>Écrivez-nous pour découvrir les soins et disponibilités du moment.</p>
+                <Link href="/contact">Échanger avec l’équipe <ArrowRight aria-hidden="true" /></Link>
+              </div>
+            </div>
+          )}
         </div>
-      </Section>
+      </section>
 
-      <Section title="Avis clients">
-        <p className="text-forest-700/80">Les avis clients seront publiés ici après validation par l’équipe. Aucun avis n’est affiché tant qu’aucun n’a été validé.</p>
-      </Section>
+      <section className="home-last-call">
+        <div className="home-last-call__flower" aria-hidden="true"><Lotus /></div>
+        <p className="section-kicker">Le temps de prendre soin de vous</p>
+        <h2>Votre prochain beau moment<br /><em>commence ici.</em></h2>
+        <p>On vous accueille à Ahala – Barrière, à Yaoundé.</p>
+        <div className="home-last-call__actions">
+          <ButtonLink href="/contact" variant="gold">Nous rendre visite</ButtonLink>
+          <ButtonLink href="/reserver" variant="outline">Réserver un soin</ButtonLink>
+        </div>
+      </section>
     </>
   );
 }

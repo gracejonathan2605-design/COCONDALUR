@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { LogOut, Menu, ShoppingBag, User, X } from "lucide-react";
 import { NAV } from "@/lib/site";
@@ -9,49 +10,61 @@ import { useCart } from "./cart-context";
 
 export function Header() {
   const [open, setOpen] = useState(false);
+  const pathname = usePathname();
   const { count } = useCart();
   const [me, setMe] = useState({ loggedIn: false, admin: false, pro: false });
   useEffect(() => {
+    if (!open) return;
+    const closeOnEscape = (event: KeyboardEvent) => { if (event.key === "Escape") setOpen(false); };
+    window.addEventListener("keydown", closeOnEscape);
+    return () => window.removeEventListener("keydown", closeOnEscape);
+  }, [open]);
+  useEffect(() => {
     fetch("/api/me", { cache: "no-store" }).then((r) => (r.ok ? r.json() : null)).then((d) => d && setMe(d)).catch(() => {});
   }, []);
-  const linkCls = "hidden rounded-full px-3 py-2 text-xs font-medium text-forest-800 hover:bg-blush-100 sm:inline";
+  const linkCls = "site-header__admin-link hidden px-2 py-2 sm:inline";
+  const accountHref = me.admin ? "/admin" : me.pro ? "/pro" : me.loggedIn ? "/compte" : "/connexion";
+  const accountLabel = me.admin ? "Ouvrir l’administration" : me.pro ? "Ouvrir l’espace professionnel" : me.loggedIn ? "Mon compte" : "Connexion client";
   return (
-    <header className="sticky top-0 z-40 border-b border-gold-300/50 bg-ivory/90 backdrop-blur">
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4">
-        <Link href="/" className="flex items-center gap-2 text-forest-800" aria-label="COCON d’ALUR — accueil">
-          <Lotus className="h-8 w-8 text-gold-500" />
-          <span className="font-display text-2xl font-semibold tracking-wide">COCON d’ALUR</span>
+    <header className="site-header">
+      <div className="announcement-bar"><span className="announcement-bar__dot" aria-hidden="true" /> Beauté, bien-être & douceur à Yaoundé <span className="announcement-bar__dot" aria-hidden="true" /></div>
+      <div className="site-header__inner">
+        <Link href="/" className="brand-lockup" aria-label="COCON d’ALUR — accueil">
+          <Lotus className="brand-lockup__icon h-8 w-8" />
+          <span className="brand-lockup__name">COCON d’ALUR</span>
         </Link>
-        <nav className="hidden items-center gap-7 md:flex" aria-label="Navigation principale">
+        <nav className="site-nav hidden md:flex" aria-label="Navigation principale">
           {NAV.map((n) => (
-            <Link key={n.href} href={n.href} className="text-sm font-medium text-forest-800 hover:text-gold-700">{n.label}</Link>
+            <Link key={n.href} href={n.href} className="site-nav__link" aria-current={pathname === n.href || pathname.startsWith(`${n.href}/`) ? "page" : undefined}>{n.label}</Link>
           ))}
         </nav>
-        <div className="flex items-center gap-1">
+        <div className="site-header__tools">
           {me.admin && <Link href="/admin" className={linkCls}>Administration</Link>}
-          {me.pro && <Link href="/pro" className={linkCls}>Espace pro</Link>}
-          <Link href={me.loggedIn ? "/compte" : "/connexion"} className="rounded-full p-2 text-forest-800 hover:bg-blush-100" aria-label={me.loggedIn ? "Mon compte" : "Se connecter"}><User className="h-5 w-5" /></Link>
+          {me.pro && <Link href="/pro" className="site-header__admin-link hidden px-2 py-2 sm:inline">Espace pro</Link>}
+          <Link href={accountHref} className="site-icon-button" aria-label={accountLabel}><User className="h-5 w-5" /></Link>
           {me.loggedIn && (
-            <form action="/deconnexion" method="post">
-              <button className="rounded-full p-2 text-forest-800 hover:bg-blush-100" aria-label="Se déconnecter" title="Se déconnecter"><LogOut className="h-5 w-5" /></button>
+            <form action="/deconnexion" method="post" className="site-header__logout">
+              <button className="site-icon-button" aria-label="Se déconnecter" title="Se déconnecter"><LogOut className="h-5 w-5" /></button>
             </form>
           )}
-          <Link href="/panier" className="relative rounded-full p-2 text-forest-800 hover:bg-blush-100" aria-label={`Panier, ${count} article(s)`}>
+          <Link href="/panier" className="site-icon-button relative" aria-label={`Panier, ${count} article(s)`}>
             <ShoppingBag className="h-5 w-5" />
-            {count > 0 && <span className="absolute -right-0.5 -top-0.5 flex h-5 min-w-5 items-center justify-center rounded-full bg-gold-500 px-1 text-xs font-semibold text-white">{count}</span>}
+            {count > 0 && <span className="site-cart-count">{count}</span>}
           </Link>
-          <button className="rounded-full p-2 text-forest-800 hover:bg-blush-100 md:hidden" onClick={() => setOpen(!open)} aria-expanded={open} aria-label="Menu">
+          <button className="site-icon-button site-menu-toggle md:hidden" onClick={() => setOpen(!open)} aria-expanded={open} aria-controls="mobile-navigation" aria-label={open ? "Fermer le menu" : "Ouvrir le menu"}>
             {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
         </div>
       </div>
       {open && (
-        <nav className="border-t border-gold-300/50 bg-ivory px-4 py-3 md:hidden" aria-label="Navigation mobile">
+        <nav id="mobile-navigation" className="mobile-navigation md:hidden" aria-label="Navigation mobile">
           {NAV.map((n) => (
-            <Link key={n.href} href={n.href} onClick={() => setOpen(false)} className="block rounded-lg px-3 py-3 text-forest-800 hover:bg-blush-100">{n.label}</Link>
+            <Link key={n.href} href={n.href} onClick={() => setOpen(false)} aria-current={pathname === n.href || pathname.startsWith(`${n.href}/`) ? "page" : undefined}>{n.label}</Link>
           ))}
-          {me.admin && <Link href="/admin" onClick={() => setOpen(false)} className="block rounded-lg px-3 py-3 text-forest-800 hover:bg-blush-100">Administration</Link>}
-          {me.pro && <Link href="/pro" onClick={() => setOpen(false)} className="block rounded-lg px-3 py-3 text-forest-800 hover:bg-blush-100">Espace pro</Link>}
+          {me.admin && <Link href="/admin" onClick={() => setOpen(false)}>Administration</Link>}
+          {me.pro && <Link href="/pro" onClick={() => setOpen(false)}>Espace pro</Link>}
+          <Link href={accountHref} onClick={() => setOpen(false)}>{me.admin ? "Administration" : me.pro ? "Espace professionnel" : me.loggedIn ? "Mon compte" : "Connexion client"}</Link>
+          {me.loggedIn && <form action="/deconnexion" method="post"><button className="site-mobile-logout">Se déconnecter</button></form>}
         </nav>
       )}
     </header>

@@ -19,10 +19,12 @@ function frError(message: string): string {
 /** Connexion ou inscription côté serveur : les cookies de session sont posés par la réponse du serveur. */
 export async function authenticate(_prev: AuthState, formData: FormData): Promise<AuthState> {
   if (!isSupabaseConfigured()) return { message: "Connexion indisponible : le service n’est pas configuré sur le serveur." };
-  const mode = String(formData.get("mode") ?? "login");
+  const audience = formData.get("audience") === "staff" ? "staff" : "customer";
+  const mode = audience === "staff" ? "login" : String(formData.get("mode") ?? "login");
   const email = String(formData.get("email") ?? "").trim();
   const password = String(formData.get("password") ?? "");
   const name = String(formData.get("name") ?? "").trim();
+  if (audience === "staff" && mode !== "login") return { message: "La création de compte équipe se fait par invitation de la direction." };
   if (!email || password.length < 8) return { message: "Saisissez un e-mail et un mot de passe de 8 caractères minimum." };
 
   let target = "/compte";
@@ -36,8 +38,22 @@ export async function authenticate(_prev: AuthState, formData: FormData): Promis
       const { data, error } = await sb.auth.signInWithPassword({ email, password });
       if (error) return { message: frError(error.message) };
       const ids = await getRoles(sb, data.user.id);
-      if (ids.some((r) => r === "super_admin" || ADMIN_ROLES.includes(r))) target = "/admin";
-      else if (ids.some((r) => PRO_ROLES.includes(r))) target = "/pro";
+      const isStaff = ids.some((r) => r === "super_admin" || ADMIN_ROLES.includes(r) || PRO_ROLES.includes(r));
+      const isCustomer = ids.includes("customer");
+      if (audience === "staff") {
+        if (!isStaff) {
+          await sb.auth.signOut();
+          return { message: "Ce compte n’a pas de rôle équipe. Connectez-vous depuis l’espace client." };
+        }
+        if (ids.some((r) => r === "super_admin" || ADMIN_ROLES.includes(r))) target = "/admin";
+        else target = "/pro";
+      } else {
+        if (!isCustomer) {
+          await sb.auth.signOut();
+          return { message: "Ce compte est réservé à l’équipe. Utilisez la connexion équipe." };
+        }
+        target = "/compte";
+      }
     }
   } catch (err) {
     return { message: `Erreur inattendue : ${err instanceof Error ? err.message : "inconnue"}` };

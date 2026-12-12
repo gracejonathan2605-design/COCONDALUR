@@ -1,29 +1,34 @@
 import Link from "next/link";
-import { MapPin, Phone, Mail } from "lucide-react";
+import { ArrowUpRight, MapPin, Phone, Mail } from "lucide-react";
 import { SITE } from "@/lib/site";
 import { Lotus } from "./lotus";
 
 export function Footer() {
   return (
-    <footer className="mt-20 bg-forest-900 text-ivory">
-      <div className="mx-auto grid max-w-6xl gap-10 px-4 py-12 md:grid-cols-3">
+    <footer className="site-footer">
+      <div className="site-footer__grid">
         <div>
-          <div className="flex items-center gap-2 text-gold-300"><Lotus className="h-8 w-8" /><span className="font-display text-2xl">COCON d’ALUR</span></div>
-          <p className="mt-3 font-display text-lg italic text-gold-300">{SITE.signature}</p>
+          <div className="site-footer__brand"><Lotus className="h-8 w-8" /><span className="site-footer__brand-name">COCON d’ALUR</span></div>
+          <p className="site-footer__tagline">{SITE.signature}</p>
+          <a className="mt-5 inline-flex min-h-11 items-center gap-2 rounded-full border border-white/25 px-4 text-[10px] font-semibold uppercase tracking-[0.1em] text-ivory transition hover:border-gold-300 hover:text-gold-300" href={SITE.whatsapp} target="_blank" rel="noreferrer">Échangeons sur WhatsApp <ArrowUpRight className="h-4 w-4" /></a>
         </div>
-        <ul className="space-y-3 text-sm">
-          <li className="flex gap-2"><MapPin className="mt-0.5 h-4 w-4 shrink-0 text-gold-300" />{SITE.address}</li>
-          <li className="flex gap-2"><Phone className="h-4 w-4 text-gold-300" /><a href={`tel:${SITE.phoneTel}`}>{SITE.phone}</a> · <a href={SITE.whatsapp}>WhatsApp</a></li>
-          <li className="flex gap-2"><Mail className="h-4 w-4 text-gold-300" /><a href={`mailto:${SITE.email}`}>{SITE.email}</a></li>
-          <li>Réseaux : {SITE.social}</li>
+        <ul className="site-footer__links">
+          <li className="site-footer__contact"><MapPin />{SITE.address}</li>
+          <li className="site-footer__contact"><Phone /><span><a href={`tel:${SITE.phoneTel}`}>{SITE.phone}</a> · <a href={SITE.whatsapp}>WhatsApp</a></span></li>
+          <li className="site-footer__contact"><Mail /><a href={`mailto:${SITE.email}`}>{SITE.email}</a></li>
+          <li>Instagram · {SITE.social}</li>
         </ul>
-        <ul className="space-y-2 text-sm">
-          <li><Link href="/legal/confidentialite" className="hover:text-gold-300">Politique de confidentialité</Link></li>
-          <li><Link href="/legal/cgv" className="hover:text-gold-300">Conditions générales de vente</Link></li>
-          <li><Link href="/legal/reservation" className="hover:text-gold-300">Conditions de réservation et d’annulation</Link></li>
+        <ul className="site-footer__links">
+          <li><Link href="/parapharmacie">La parapharmacie</Link></li>
+          <li><Link href="/centre">Le centre de bien-être</Link></li>
+          <li><Link href="/contact">Nous contacter</Link></li>
+          <li><Link href="/equipe/connexion">Espace équipe</Link></li>
+          <li className="pt-2"><Link href="/legal/confidentialite">Confidentialité</Link></li>
+          <li><Link href="/legal/cgv">Conditions de vente</Link></li>
+          <li><Link href="/legal/reservation">Conditions de réservation</Link></li>
         </ul>
       </div>
-      <div className="border-t border-white/10 py-4 text-center text-xs text-ivory/60">© COCON d’ALUR</div>
+      <div className="site-footer__bottom">© {new Date().getFullYear()} COCON d’ALUR · La maison du bien-être à Yaoundé</div>
     </footer>
   );
 }
