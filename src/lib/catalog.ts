@@ -35,7 +35,7 @@ export async function getCategories(): Promise<Result<Category[]>> {
 export async function getProducts(): Promise<Result<Product[]>> {
   if (!isSupabaseConfigured()) return { data: demo.PRODUCTS, isDemo: true };
   const sb = await createClient();
-  const { data, error } = await sb.from("products").select(PRODUCT_SELECT).order("name");
+  const { data, error } = await sb.from("products").select(PRODUCT_SELECT).eq("is_active", true).eq("is_demo", false).order("name");
   if (error) { logger.error("getProducts", { error: error.message }); return { data: [], isDemo: false }; }
   return { data: (data as unknown as ProductRow[]).map(mapProduct), isDemo: false };
 }
@@ -51,6 +51,8 @@ export async function getServices(): Promise<Result<ServiceItem[]>> {
   const { data, error } = await sb
     .from("services")
     .select("id,slug,name,description,duration_minutes,price_fcfa,service_categories(kind),professional_services(professional_id)")
+    .eq("is_active", true)
+    .eq("is_demo", false)
     .order("name");
   if (error) { logger.error("getServices", { error: error.message }); return { data: [], isDemo: false }; }
   type Row = { id: string; slug: string; name: string; description: string | null; duration_minutes: number; price_fcfa: number;
@@ -69,7 +71,7 @@ export async function getServices(): Promise<Result<ServiceItem[]>> {
 export async function getProfessionals(): Promise<Result<Professional[]>> {
   if (!isSupabaseConfigured()) return { data: demo.PROFESSIONALS, isDemo: true };
   const sb = await createClient();
-  const { data, error } = await sb.from("professionals").select("id,display_name,job_title,specialties,bio").order("display_name");
+  const { data, error } = await sb.from("professionals").select("id,display_name,job_title,specialties,bio").eq("is_validated", true).eq("is_active", true).eq("is_demo", false).order("display_name");
   if (error) { logger.error("getProfessionals", { error: error.message }); return { data: [], isDemo: false }; }
   return {
     isDemo: false,

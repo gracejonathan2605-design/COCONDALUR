@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { PageShell } from "@/components/ui";
 import { createClient, isSupabaseConfigured } from "@/lib/supabase/server";
+import { getRoles } from "@/lib/auth";
 import { formatDateFr, formatFcfa } from "@/lib/format";
 import { CancelButton } from "./cancel-button";
 import { setConsent } from "./actions";
@@ -13,6 +14,8 @@ export default async function Page() {
   const sb = await createClient();
   const { data: { user } } = await sb.auth.getUser();
   if (!user) redirect("/connexion");
+  const roles = await getRoles(sb, user.id);
+  if (!roles.includes("customer")) redirect("/equipe/connexion");
 
   const [profile, orders, appts, loyalty, consents] = await Promise.all([
     sb.from("profiles").select("full_name").eq("id", user.id).maybeSingle(),

@@ -31,6 +31,8 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ j
         <Link href="/admin/commandes" className="rounded-full bg-gold-500 px-4 py-2 text-white">Commandes</Link>
         <Link href="/admin/rendez-vous" className="rounded-full bg-gold-500 px-4 py-2 text-white">Rendez-vous</Link>
         <Link href="/admin/produits" className="rounded-full bg-gold-500 px-4 py-2 text-white">Produits &amp; stock</Link>
+        <Link href="/admin/prestations" className="rounded-full bg-gold-500 px-4 py-2 text-white">Prestations</Link>
+        <Link href="/admin/planning" className="rounded-full bg-gold-500 px-4 py-2 text-white">Horaires</Link>
       </nav>
       {error || !s ? <p role="alert">Accès refusé ou base non migrée ({error?.message ?? "pas de données"}).</p> : (
         <>

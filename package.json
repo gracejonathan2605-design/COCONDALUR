@@ -9,6 +9,7 @@
     "start": "next start",
     "lint": "eslint",
     "test": "vitest run",
+    "test:supabase": "vitest run tests/supabase-booking.integration.test.ts",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {

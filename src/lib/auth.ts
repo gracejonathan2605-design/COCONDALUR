@@ -26,10 +26,10 @@ export async function getRoles(sb: Awaited<ReturnType<typeof createClient>>, use
 
 /** Retourne le client Supabase et les rôles de l'utilisateur, ou redirige. La RLS reste l'autorité finale. */
 export async function requireStaff(allowed: string[]) {
-  if (!isSupabaseConfigured()) redirect("/connexion");
+  if (!isSupabaseConfigured()) redirect("/equipe/connexion");
   const sb = await createClient();
   const { data: { user } } = await sb.auth.getUser();
-  if (!user) redirect("/connexion");
+  if (!user) redirect("/equipe/connexion");
   const roles = await getRoles(sb, user.id);
   if (!roles.some((r) => r === "super_admin" || allowed.includes(r))) redirect("/acces-refuse");
   return { sb, user, roles };
