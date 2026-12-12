@@ -24,6 +24,7 @@ export default async function Page() {
 
   return (
     <PageShell title={`Bonjour ${profile.data?.full_name ?? ""}`.trim()}>
+      <form action="/deconnexion" method="post"><button className="min-h-10 rounded-full border border-forest-700 px-4 text-sm text-forest-800">Se déconnecter</button></form>
       <section><h2 className="text-2xl font-semibold text-forest-800">Mes commandes</h2>
         {orders.data?.length ? <ul className="mt-2 space-y-2">{orders.data.map((o) => <li key={o.id} className="rounded-xl border border-gold-300/60 bg-white p-3 text-sm">{o.reference} · {o.status} · {formatFcfa(o.total_fcfa)}</li>)}</ul> : <p className="text-sm">Aucune commande.</p>}
       </section>

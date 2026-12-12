@@ -10,7 +10,7 @@ export async function requireStaff(allowed: string[]) {
   if (!user) redirect("/connexion");
   const { data } = await sb.from("user_roles").select("role_id").eq("user_id", user.id);
   const roles = (data ?? []).map((r) => r.role_id as string);
-  if (!roles.some((r) => r === "super_admin" || allowed.includes(r))) redirect("/");
+  if (!roles.some((r) => r === "super_admin" || allowed.includes(r))) redirect("/acces-refuse");
   return { sb, user, roles };
 }
 
