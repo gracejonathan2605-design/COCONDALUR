@@ -47,7 +47,8 @@ Les scripts ont été vérifiés sur un PostgreSQL local (PGlite) : chargement s
 | Panier | ✅ (client) |
 | Tunnel de commande + création de commande côté serveur | 🟡 code prêt (commande « en attente de paiement ») |
 | Paiement en ligne (MTN MoMo / Orange Money / carte) | 🔌 **non intégré** : interface `PaymentProvider` + webhook vérifié prêts, aucun prestataire choisi ; aucun paiement simulé |
-| Notifications email / WhatsApp | 🔌 **non intégré** |
+| Notifications email / WhatsApp | 🔌 **non intégré** : consentements et journal `notification_logs` (statut `not_configured`, jamais « envoyé » sans fournisseur) |
+| Espace client : annulation de RDV (règle admin), consentements | 🟡 code prêt ; adresses, favoris, profil : ⬜ |
 | Back-office : tableau de bord, commandes, produits (lecture), RDV (liste) | 🟡 code prêt ; CRUD produits, calendrier, contenus : ⬜ |
 | Espace professionnel (agenda) | 🟡 liste seule ; notes privées, indisponibilités : ⬜ |
 | Textes juridiques (CGV, confidentialité, annulation) | ⬜ à rédiger par la direction |
