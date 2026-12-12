@@ -1,0 +1,71 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-forest-50: #eef5f1;
+  --color-forest-100: #d5e6dc;
+  --color-forest-500: #2f6b4f;
+  --color-forest-700: #1f4d3a;
+  --color-forest-800: #17402f;
+  --color-forest-900: #0f2d21;
+  --color-blush-50: #fdf3f3;
+  --color-blush-100: #f9e4e4;
+  --color-blush-200: #f2cfd0;
+  --color-blush-300: #e8b4b6;
+  --color-ivory: #fbf8f1;
+  --color-ivory-dark: #f3eee1;
+  --color-gold-300: #dcc283;
+  --color-gold-500: #b8923f;
+  --color-gold-700: #8a6a24;
+  --font-sans: "Inter", system-ui, sans-serif;
+  --font-display: "Cormorant Garamond", Georgia, serif;
+}
+
+:root {
+  --background: #fbf8f1;
+  --foreground: #1c2b24;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-up {
+  animation: fade-up 0.6s ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-fade-up {
+    animation: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-gold-500);
+  outline-offset: 2px;
+}
