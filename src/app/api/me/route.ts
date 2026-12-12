@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { createClient, isSupabaseConfigured } from "@/lib/supabase/server";
-import { ADMIN_ROLES, PRO_ROLES } from "@/lib/auth";
+import { ADMIN_ROLES, PRO_ROLES, getRoles } from "@/lib/auth";
 
 export const dynamic = "force-dynamic";
 
@@ -12,8 +12,7 @@ export async function GET() {
   const sb = await createClient();
   const { data: { user } } = await sb.auth.getUser();
   if (!user) return NextResponse.json(none, { headers });
-  const { data } = await sb.from("user_roles").select("role_id").eq("user_id", user.id);
-  const roles = (data ?? []).map((r) => r.role_id as string);
+  const roles = await getRoles(sb, user.id);
   return NextResponse.json({
     loggedIn: true,
     admin: roles.some((r) => r === "super_admin" || ADMIN_ROLES.includes(r)),

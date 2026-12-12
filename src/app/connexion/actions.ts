@@ -2,7 +2,7 @@
 
 import { redirect } from "next/navigation";
 import { createClient, isSupabaseConfigured } from "@/lib/supabase/server";
-import { ADMIN_ROLES, PRO_ROLES } from "@/lib/auth";
+import { ADMIN_ROLES, PRO_ROLES, getRoles } from "@/lib/auth";
 
 export type AuthState = { message: string | null };
 
@@ -35,8 +35,7 @@ export async function authenticate(_prev: AuthState, formData: FormData): Promis
     } else {
       const { data, error } = await sb.auth.signInWithPassword({ email, password });
       if (error) return { message: frError(error.message) };
-      const { data: rows } = await sb.from("user_roles").select("role_id").eq("user_id", data.user.id);
-      const ids = (rows ?? []).map((r) => r.role_id as string);
+      const ids = await getRoles(sb, data.user.id);
       if (ids.some((r) => r === "super_admin" || ADMIN_ROLES.includes(r))) target = "/admin";
       else if (ids.some((r) => PRO_ROLES.includes(r))) target = "/pro";
     }
