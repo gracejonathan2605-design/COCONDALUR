@@ -32,7 +32,7 @@ Le modèle doit être approuvé avant l'envoi des messages initiés par l'entrep
 
 ## Base et tâche planifiée
 
-Appliquer les migrations `0006_customer_experience.sql` puis `0007_transactional_notifications.sql` après `0005`. `vercel.json` relance l'outbox toutes les cinq minutes. Définir le même `CRON_SECRET` dans l'environnement Vercel pour protéger ces routes.
+Appliquer les migrations `0006_customer_experience.sql` puis `0007_transactional_notifications.sql` après `0005`. `vercel.json` déclenche deux tâches quotidiennes (forfait Vercel Hobby : une exécution par jour maximum) : rappels à 07:00 UTC et nouvelle tentative des envois en échec à 07:30 UTC. Les notifications sont envoyées immédiatement à l'événement ; la tâche quotidienne n'est qu'un filet de rattrapage. Les rappels « bientôt » nécessitent une fréquence plus élevée (forfait Pro ou planificateur externe appelant les routes avec `CRON_SECRET`). Définir le même `CRON_SECRET` dans l'environnement Vercel pour protéger ces routes.
 
 La première phase envoie les confirmations et relance les échecs. Après vérification des messages de confirmation, activer `ENABLE_APPOINTMENT_REMINDERS=true` pour commencer les rappels horaires (la veille et environ deux heures avant le rendez-vous).
 
