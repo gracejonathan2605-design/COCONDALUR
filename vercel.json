@@ -2,11 +2,11 @@
   "crons": [
     {
       "path": "/api/cron/appointment-reminders",
-      "schedule": "0 * * * *"
+      "schedule": "0 7 * * *"
     },
     {
       "path": "/api/cron/dispatch-notifications",
-      "schedule": "*/5 * * * *"
+      "schedule": "30 7 * * *"
     }
   ]
 }
