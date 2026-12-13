@@ -1,11 +1,11 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { LogOut, Menu, ShoppingBag, User, X } from "lucide-react";
 import { NAV } from "@/lib/site";
-import { Lotus } from "./lotus";
 import { useCart } from "./cart-context";
 
 export function Header() {
@@ -30,8 +30,7 @@ export function Header() {
       <div className="announcement-bar"><span className="announcement-bar__dot" aria-hidden="true" /> Beauté, bien-être & douceur à Yaoundé <span className="announcement-bar__dot" aria-hidden="true" /></div>
       <div className="site-header__inner">
         <Link href="/" className="brand-lockup" aria-label="COCON d’ALUR — accueil">
-          <Lotus className="brand-lockup__icon h-8 w-8" />
-          <span className="brand-lockup__name">COCON d’ALUR</span>
+          <Image className="brand-lockup__logo" src="/brand/cocon-logo.webp" width={1080} height={720} priority alt="" />
         </Link>
         <nav className="site-nav hidden md:flex" aria-label="Navigation principale">
           {NAV.map((n) => (

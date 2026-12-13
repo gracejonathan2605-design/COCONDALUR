@@ -1,36 +1,58 @@
 "use client";
 
 import Link from "next/link";
-import { Minus, Plus, Trash2 } from "lucide-react";
+import { ArrowRight, Minus, Plus, ShoppingBag, Trash2 } from "lucide-react";
 import { useCart } from "@/components/cart-context";
 import { PageShell, ButtonLink } from "@/components/ui";
 import { formatFcfa } from "@/lib/format";
 
 export default function Page() {
-  const { lines, subtotal, setQty, remove } = useCart();
+  const { lines, subtotal, count, setQty, remove } = useCart();
+
   return (
-    <PageShell title="Panier">
+    <PageShell title="Votre panier" subtitle="Retrouvez vos essentiels bien-être avant de finaliser votre commande.">
       {lines.length === 0 ? (
-        <p>Votre panier est vide. <Link href="/parapharmacie" className="underline">Découvrir la parapharmacie</Link></p>
+        <section className="cart-empty">
+          <span className="cart-empty__icon"><ShoppingBag aria-hidden="true" /></span>
+          <p className="cart-empty__eyebrow">Votre sélection vous attend</p>
+          <h2>Un panier prêt à accueillir vos essentiels</h2>
+          <p>Découvrez les soins et produits choisis avec attention par COCON d’ALUR.</p>
+          <ButtonLink href="/parapharmacie" variant="gold">Découvrir la parapharmacie</ButtonLink>
+        </section>
       ) : (
-        <div className="grid gap-8 md:grid-cols-[1fr_320px]">
-          <ul className="divide-y divide-gold-300/50 rounded-2xl border border-gold-300/60 bg-white">
-            {lines.map((l) => (
-              <li key={l.productId} className="flex items-center gap-3 p-4">
-                <div className="flex-1"><Link href={`/produit/${l.slug}`} className="font-semibold text-forest-900">{l.name}</Link><p className="text-sm">{formatFcfa(l.priceFcfa)}</p></div>
-                <div className="flex items-center gap-1">
-                  <button aria-label="Diminuer" className="rounded-full p-2 hover:bg-blush-100" onClick={() => setQty(l.productId, l.quantity - 1)}><Minus className="h-4 w-4" /></button>
-                  <span className="w-6 text-center" aria-live="polite">{l.quantity}</span>
-                  <button aria-label="Augmenter" className="rounded-full p-2 hover:bg-blush-100" onClick={() => setQty(l.productId, l.quantity + 1)}><Plus className="h-4 w-4" /></button>
-                </div>
-                <button aria-label={`Retirer ${l.name}`} className="rounded-full p-2 hover:bg-blush-100" onClick={() => remove(l.productId)}><Trash2 className="h-4 w-4" /></button>
-              </li>
-            ))}
-          </ul>
-          <aside className="h-fit space-y-3 rounded-2xl border border-gold-300/60 bg-white p-5">
-            <p className="flex justify-between"><span>Sous-total</span><strong>{formatFcfa(subtotal)}</strong></p>
-            <p className="text-xs text-forest-700/70">Livraison et réductions calculées à la validation, côté serveur.</p>
-            <ButtonLink href="/commande" variant="gold">Valider la commande</ButtonLink>
+        <div className="cart-layout">
+          <section className="cart-list-wrap" aria-label="Articles de votre panier">
+            <div className="cart-list-heading"><span>{count} article{count > 1 ? "s" : ""}</span><Link href="/parapharmacie">Continuer mes achats <ArrowRight aria-hidden="true" /></Link></div>
+            <ul className="cart-list">
+              {lines.map((line) => (
+                <li key={line.productId} className="cart-line">
+                  <div className="cart-line__visual" aria-hidden="true"><ShoppingBag /></div>
+                  <div className="cart-line__details">
+                    <Link href={"/produit/" + line.slug} className="cart-line__name">{line.name}</Link>
+                    <span className="cart-line__unit">{formatFcfa(line.priceFcfa)} <small>l’unité</small></span>
+                    <div className="cart-quantity" aria-label={"Quantité pour " + line.name}>
+                      <button type="button" className="cart-quantity__button" aria-label={"Diminuer la quantité de " + line.name} onClick={() => setQty(line.productId, line.quantity - 1)}><Minus aria-hidden="true" /></button>
+                      <span aria-live="polite" aria-atomic="true">{line.quantity}</span>
+                      <button type="button" className="cart-quantity__button" aria-label={"Augmenter la quantité de " + line.name} onClick={() => setQty(line.productId, line.quantity + 1)}><Plus aria-hidden="true" /></button>
+                    </div>
+                  </div>
+                  <div className="cart-line__total">
+                    <strong>{formatFcfa(line.priceFcfa * line.quantity)}</strong>
+                    <button type="button" className="cart-remove" onClick={() => remove(line.productId)} aria-label={"Retirer " + line.name + " du panier"}><Trash2 aria-hidden="true" /><span>Retirer</span></button>
+                  </div>
+                </li>
+              ))}
+            </ul>
+            <p className="cart-reassurance">Vos prix et disponibilités seront revérifiés au moment de la commande.</p>
+          </section>
+
+          <aside className="cart-summary" aria-label="Résumé de la commande">
+            <span className="cart-summary__eyebrow">Votre commande</span>
+            <h2>Résumé</h2>
+            <p className="cart-summary__row"><span>Sous-total</span><strong>{formatFcfa(subtotal)}</strong></p>
+            <p className="cart-summary__note">Livraison, réductions et total définitif calculés par le serveur lors de la validation.</p>
+            <ButtonLink href="/commande" variant="gold">Continuer vers la commande <ArrowRight aria-hidden="true" /></ButtonLink>
+            <div className="cart-summary__trust"><span aria-hidden="true">✦</span> Un parcours simple, dans l’esprit COCON.</div>
           </aside>
         </div>
       )}

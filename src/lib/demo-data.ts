@@ -104,8 +104,8 @@ export const SERVICES: ServiceItem[] = [
   s(1, "Soin du visage", "aesthetic", 60, 5000, ["demo-pro1"]),
   s(2, "Massage", "aesthetic", 60, 6000, ["demo-pro1"]),
   s(3, "Pédicure", "aesthetic", 45, 3000, ["demo-pro1"]),
-  s(4, "Consultation nutritionnelle", "nutrition", 45, 4000, ["demo-pro3"]),
-  s(5, "Consultation de kinésithérapie", "physiotherapy", 45, 4500, ["demo-pro2"]),
+  s(4, "Consultation nutritionnelle", "nutrition", 45, 7000, ["demo-pro3"]),
+  s(5, "Consultation de kinésithérapie", "physiotherapy", 45, 10000, ["demo-pro2"]),
 ];
 
 export const GROUP_LABEL: Record<ServiceItem["group"], string> = {

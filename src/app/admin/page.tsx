@@ -17,7 +17,7 @@ type Stats = {
 const pct = (n: number, d: number) => (d > 0 ? `${Math.round((n / d) * 100)} %` : "—");
 
 export default async function Page({ searchParams }: { searchParams: Promise<{ jours?: string }> }) {
-  const { sb } = await requireStaff(ADMIN_ROLES);
+  const { sb, roles } = await requireStaff(ADMIN_ROLES);
   const days = [7, 30, 90, 365].includes(Number((await searchParams).jours)) ? Number((await searchParams).jours) : 30;
   const range = periodRange(days);
   const { data, error } = await sb.rpc("dashboard_stats", { p_from: range.from, p_to: range.to });
@@ -33,6 +33,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ j
         <Link href="/admin/produits" className="rounded-full bg-gold-500 px-4 py-2 text-white">Produits &amp; stock</Link>
         <Link href="/admin/prestations" className="rounded-full bg-gold-500 px-4 py-2 text-white">Prestations</Link>
         <Link href="/admin/planning" className="rounded-full bg-gold-500 px-4 py-2 text-white">Horaires</Link>
+        {(roles.includes("super_admin") || roles.includes("direction")) && <Link href="/admin/avantages" className="rounded-full bg-gold-500 px-4 py-2 text-white">Avantages clients</Link>}
       </nav>
       {error || !s ? <p role="alert">Accès refusé ou base non migrée ({error?.message ?? "pas de données"}).</p> : (
         <>
