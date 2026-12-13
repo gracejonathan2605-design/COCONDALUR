@@ -5,15 +5,16 @@ import { authenticate, type AuthState } from "./actions";
 
 const field = "min-h-11 w-full rounded-xl border border-gold-300 bg-white px-3 text-sm";
 
-export function AuthForm({ configured, audience }: { configured: boolean; audience: "customer" | "staff" }) {
+export function AuthForm({ configured, audience, returnTo }: { configured: boolean; audience: "customer" | "staff"; returnTo?: string }) {
   const [mode, setMode] = useState<"login" | "signup">("login");
   const [state, action, pending] = useActionState<AuthState, FormData>(authenticate, { message: null });
   const activeMode = audience === "staff" ? "login" : mode;
 
   return (
-    <form action={action} className="max-w-sm space-y-3">
+    <form action={action} className="auth-form max-w-sm space-y-3">
       <input type="hidden" name="audience" value={audience} />
       <input type="hidden" name="mode" value={activeMode} />
+      {returnTo && <input type="hidden" name="returnTo" value={returnTo} />}
       {audience === "customer" && (
         <div role="tablist" aria-label="Connexion ou inscription client" className="flex gap-2 text-sm">
           <button type="button" role="tab" aria-selected={activeMode === "login"} onClick={() => setMode("login")} className={`rounded-full px-4 py-2 ${activeMode === "login" ? "bg-forest-700 text-ivory" : "bg-blush-100"}`}>Connexion</button>

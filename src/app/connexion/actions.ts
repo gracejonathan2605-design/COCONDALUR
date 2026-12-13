@@ -24,10 +24,14 @@ export async function authenticate(_prev: AuthState, formData: FormData): Promis
   const email = String(formData.get("email") ?? "").trim();
   const password = String(formData.get("password") ?? "");
   const name = String(formData.get("name") ?? "").trim();
+  const requestedReturn = formData.get("returnTo");
+  const returnTo = audience === "customer" && requestedReturn === "/reserver?reprise=1"
+    ? "/reserver?reprise=1"
+    : audience === "customer" && requestedReturn === "/commande" ? "/commande" : "/compte";
   if (audience === "staff" && mode !== "login") return { message: "La création de compte équipe se fait par invitation de la direction." };
   if (!email || password.length < 8) return { message: "Saisissez un e-mail et un mot de passe de 8 caractères minimum." };
 
-  let target = "/compte";
+  let target = returnTo;
   try {
     const sb = await createClient();
     if (mode === "signup") {
@@ -52,7 +56,7 @@ export async function authenticate(_prev: AuthState, formData: FormData): Promis
           await sb.auth.signOut();
           return { message: "Ce compte est réservé à l’équipe. Utilisez la connexion équipe." };
         }
-        target = "/compte";
+        target = returnTo;
       }
     }
   } catch (err) {

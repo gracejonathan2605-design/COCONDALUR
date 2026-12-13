@@ -33,6 +33,7 @@ export default async function HomePage() {
         <div className="home-hero__shade" aria-hidden="true" />
         <div className="home-hero__glow" aria-hidden="true" />
         <div className="home-hero__content">
+          <div className="home-hero__brand"><Image src="/brand/cocon-logo.webp" alt="COCON d’ALUR, la maison du bien-être, parapharmacie et centre de bien-être à Yaoundé." width={1080} height={720} /></div>
           <p className="home-hero__eyebrow"><span /> Bienvenue chez COCON d’ALUR</p>
           <h1 className="home-hero__title">Une parenthèse<br />rien qu’<em>à vous.</em></h1>
           <p className="home-hero__intro">La parapharmacie et le bien-être se rencontrent à Yaoundé. Entrez, respirez, prenez soin de vous.</p>
@@ -40,7 +41,7 @@ export default async function HomePage() {
             <Link href="/parapharmacie" className="home-cta home-cta--gold">Explorer la parapharmacie <ArrowUpRight aria-hidden="true" /></Link>
             <Link href="/reserver" className="home-cta home-cta--light">Réserver un soin <ArrowRight aria-hidden="true" /></Link>
           </div>
-          <div className="home-hero__signature"><MapPin aria-hidden="true" /> Ahala – Barrière, Yaoundé <span /> {SITE.signature}</div>
+          <div className="home-hero__signature"><MapPin aria-hidden="true" /> {SITE.address} <span /> {SITE.signature}</div>
         </div>
         <div className="home-hero__seal" aria-hidden="true">
           <span className="home-hero__seal-ring">SOUFFLE · BEAUTÉ · ÉQUILIBRE ·</span>
@@ -146,8 +147,9 @@ export default async function HomePage() {
         <div className="home-last-call__flower" aria-hidden="true"><Lotus /></div>
         <p className="section-kicker">Le temps de prendre soin de vous</p>
         <h2>Votre prochain beau moment<br /><em>commence ici.</em></h2>
-        <p>On vous accueille à Ahala – Barrière, à Yaoundé.</p>
+        <p>On vous accueille à {SITE.address}.</p>
         <div className="home-last-call__actions">
+          <ButtonLink href="/offres" variant="outline">Offres & cartes cadeaux</ButtonLink>
           <ButtonLink href="/contact" variant="gold">Nous rendre visite</ButtonLink>
           <ButtonLink href="/reserver" variant="outline">Réserver un soin</ButtonLink>
         </div>
